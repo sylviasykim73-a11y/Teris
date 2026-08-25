@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Tetris</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="game-container">
+        <div class="left-panel panel">
+            <h2>Hold</h2>
+            <div class="canvas-container">
+                <canvas id="hold-canvas" width="120" height="120"></canvas>
+            </div>
+            <div class="stats">
+                <div class="stat-box">
+                    <span class="stat-label">SCORE</span>
+                    <span class="stat-value" id="score-display">0</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-label">LEVEL</span>
+                    <span class="stat-value" id="level-display">1</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-label">LINES</span>
+                    <span class="stat-value" id="lines-display">0</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="main-panel">
+            <canvas id="game-canvas" width="300" height="600"></canvas>
+            <div id="game-over-screen" class="overlay hidden">
+                <h1>GAME OVER</h1>
+                <p>Final Score: <span id="final-score">0</span></p>
+                <button id="restart-btn-overlay" class="btn primary">Play Again</button>
+            </div>
+            <div id="pause-screen" class="overlay hidden">
+                <h1>PAUSED</h1>
+            </div>
+        </div>
+
+        <div class="right-panel panel">
+            <h2>Next</h2>
+            <div class="canvas-container">
+                <canvas id="next-canvas" width="120" height="120"></canvas>
+            </div>
+            <div class="controls-info">
+                <h3>Controls</h3>
+                <ul>
+                    <li><kbd>←</kbd> <kbd>→</kbd> Move</li>
+                    <li><kbd>↑</kbd> Rotate</li>
+                    <li><kbd>↓</kbd> Soft Drop</li>
+                    <li><kbd>Space</kbd> Hard Drop</li>
+                    <li><kbd>C</kbd> Hold</li>
+                </ul>
+            </div>
+            <div class="actions">
+                <button id="pause-btn" class="btn secondary">Pause</button>
+                <button id="restart-btn" class="btn primary">Restart</button>
+            </div>
+        </div>
+    </div>
+    
+    <script src="tetrominoes.js"></script>
+    <script src="game.js"></script>
+</body>
+</html>
